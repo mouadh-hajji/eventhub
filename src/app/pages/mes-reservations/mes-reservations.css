@@ -1,0 +1,75 @@
+
+.reservation {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 25px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  text-align: center;
+  color: #1e3a5f;
+  margin-bottom: 25px;
+}
+
+.info-evenement {
+  background-color: #eff6ff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+}
+
+.info-evenement h2 {
+  color: #2563eb;
+}
+
+form > div {
+  margin-bottom: 18px;
+}
+
+form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+form input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.reglement {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reglement label {
+  margin: 0;
+}
+
+.erreur {
+  color: #dc2626;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}

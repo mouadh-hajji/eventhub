@@ -1,0 +1,24 @@
+section {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+section h1 {
+  text-align: center;
+  color: #1e293b;
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+section > p {
+  color: #475569;
+  font-size: 16px;
+}
+
+.liste-evenements {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}

@@ -1,0 +1,46 @@
+<section class="connexion">
+  <h1>Connexion à EventHub</h1>
+
+  <form [formGroup]="form" (ngSubmit)="connecter()">
+
+    <div>
+      <label>Email :</label>
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="Votre adresse email"
+      />
+
+      @if (form.controls.email.touched && form.controls.email.hasError('required')) {
+        <p class="erreur">L'email est obligatoire.</p>
+      }
+
+      @if (form.controls.email.touched && form.controls.email.hasError('email')) {
+        <p class="erreur">Format email invalide.</p>
+      }
+    </div>
+
+    <div>
+      <label>Mot de passe :</label>
+      <input
+        type="password"
+        formControlName="motDePasse"
+        placeholder="Votre mot de passe"
+      />
+
+      @if (form.controls.motDePasse.touched && form.controls.motDePasse.invalid) {
+        <p class="erreur">Le mot de passe est obligatoire.</p>
+      }
+    </div>
+
+    @if (messageErreur) {
+      <p class="erreur">{{ messageErreur }}</p>
+    }
+
+    <button type="submit">Se connecter</button>
+
+  </form>
+
+  <p>Compte étudiant : etudiant@iset.tn / etudiant123</p>
+  <p>Compte organisateur : club@iset.tn / club123</p>
+</section>

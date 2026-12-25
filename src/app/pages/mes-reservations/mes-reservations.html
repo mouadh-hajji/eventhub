@@ -1,0 +1,88 @@
+
+<section class="reservation">
+
+  <h1>Réserver un événement</h1>
+
+  @if (evenement) {
+
+    <div class="info-evenement">
+      <h2>{{ evenement.titre }}</h2>
+      <p>Club : {{ evenement.club }}</p>
+      <p>Lieu : {{ evenement.lieu }}</p>
+      <p>Places disponibles : {{ placesDisponibles() }}</p>
+    </div>
+
+    @if (placesDisponibles() > 0) {
+
+      <form [formGroup]="form" (ngSubmit)="reserver()">
+
+        <div>
+          <label>Nom complet :</label>
+          <input type="text" formControlName="nomComplet"
+                 placeholder="Exemple : Ahmed Ben Ali">
+
+          @if (form.controls.nomComplet.touched && form.controls.nomComplet.hasError('required')) {
+            <p class="erreur">Le nom complet est obligatoire.</p>
+          }
+
+          @if (form.controls.nomComplet.touched && form.controls.nomComplet.hasError('pattern')) {
+            <p class="erreur">Saisissez au moins deux mots.</p>
+          }
+        </div>
+
+        <div>
+          <label>Téléphone :</label>
+          <input type="tel" formControlName="telephone"
+                 placeholder="Exemple : 22123456">
+
+          @if (form.controls.telephone.touched && form.controls.telephone.invalid) {
+            <p class="erreur">Le téléphone doit contenir exactement 8 chiffres.</p>
+          }
+        </div>
+
+        <div>
+          <label>Nombre de places :</label>
+          <input type="number" formControlName="nbPlaces"
+                 min="1" max="4">
+
+          @if (form.controls.nbPlaces.touched && form.controls.nbPlaces.hasError('required')) {
+            <p class="erreur">Le nombre de places est obligatoire.</p>
+          }
+
+          @if (form.controls.nbPlaces.touched && (form.controls.nbPlaces.hasError('min') || form.controls.nbPlaces.hasError('max'))) {
+            <p class="erreur">Choisissez entre 1 et 4 places.</p>
+          }
+
+          @if (form.controls.nbPlaces.touched && form.controls.nbPlaces.hasError('placesInsuffisantes')) {
+            <p class="erreur">
+              Le nombre demandé dépasse les places disponibles.
+            </p>
+          }
+        </div>
+
+        <div class="reglement">
+          <input type="checkbox" formControlName="reglement">
+          <label>J'accepte le règlement de réservation.</label>
+        </div>
+
+        @if (form.controls.reglement.touched && form.controls.reglement.invalid) {
+          <p class="erreur">Vous devez accepter le règlement.</p>
+        }
+
+        @if (messageErreur) {
+          <p class="erreur">{{ messageErreur }}</p>
+        }
+
+        <button type="submit">Confirmer la réservation</button>
+
+      </form>
+
+    } @else {
+      <p class="erreur">Cet événement est complet.</p>
+    }
+
+  } @else {
+    <p class="erreur">Événement introuvable.</p>
+  }
+
+</section>

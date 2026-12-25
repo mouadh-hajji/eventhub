@@ -1,0 +1,52 @@
+.detail-evenement {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.detail-evenement h1 {
+  color: #1e293b;
+  margin-bottom: 20px;
+}
+
+.detail-evenement p {
+  color: #475569;
+  line-height: 1.8;
+}
+
+.detail-evenement button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.detail-evenement button:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.barre-progression {
+  width: 100%;
+  height: 20px;
+  background-color: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progression {
+  height: 100%;
+  background-color: #2563eb;
+  transition: width 0.3s ease;
+}
+
+.message-inscription {
+  color: green;
+  font-weight: bold;
+}

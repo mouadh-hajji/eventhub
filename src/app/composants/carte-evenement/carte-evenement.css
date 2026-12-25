@@ -1,0 +1,41 @@
+article {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+article h2 {
+  color: #1e293b;
+  font-size: 21px;
+  margin-top: 0;
+}
+
+article p {
+  color: #475569;
+  line-height: 1.6;
+}
+
+article button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+}
+
+article button:hover {
+  background-color: #1d4ed8;
+}
+
+article.termine {
+  opacity: 0.55;
+  background-color: #e5e7eb;
+}

@@ -1,0 +1,51 @@
+.connexion {
+  max-width: 450px;
+  margin: 50px auto;
+  padding: 30px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.connexion h1 {
+  text-align: center;
+  color: #1e293b;
+  margin-bottom: 25px;
+}
+
+.connexion form > div {
+  margin-bottom: 20px;
+}
+
+.connexion label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.connexion input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.connexion button {
+  width: 100%;
+  padding: 12px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.connexion .erreur {
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.connexion > p {
+  font-size: 13px;
+  color: #475569;
+}

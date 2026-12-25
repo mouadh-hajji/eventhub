@@ -1,0 +1,24 @@
+<header>
+  <h1>EventHub</h1>
+
+  <nav>
+    <a routerLink="/evenements">Événements</a>
+
+    @if (session.utilisateur()) {
+      <a routerLink="/mes-reservations">Mes réservations</a>
+
+      @if (session.estOrganisateur()) {
+        <a routerLink="/evenements/nouveau">Nouvel événement</a>
+      }
+
+      <span>Bonjour {{ session.utilisateur()?.nom }}</span>
+
+      <button (click)="deconnecter()">Déconnexion</button>
+
+    } @else {
+      <a routerLink="/connexion">Connexion</a>
+    }
+
+    <span>Réservations : {{ nombreReservations() }}</span>
+  </nav>
+</header>

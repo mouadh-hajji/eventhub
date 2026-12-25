@@ -1,0 +1,89 @@
+
+<section class="ajouter-evenement">
+
+  <h1>Créer un nouvel événement</h1>
+
+  <form [formGroup]="form" (ngSubmit)="ajouter()">
+
+    <div>
+      <label>Titre :</label>
+      <input type="text" formControlName="titre"
+             placeholder="Titre de l'événement">
+
+      @if (form.controls.titre.touched && form.controls.titre.hasError('required')) {
+        <p class="erreur">Le titre est obligatoire.</p>
+      }
+
+      @if (form.controls.titre.touched && (form.controls.titre.hasError('minlength') || form.controls.titre.hasError('maxlength'))) {
+        <p class="erreur">Le titre doit contenir entre 5 et 60 caractères.</p>
+      }
+    </div>
+
+    <div>
+      <label>Description :</label>
+      <textarea formControlName="description"
+                placeholder="Description de l'événement"></textarea>
+
+      @if (form.controls.description.touched && form.controls.description.invalid) {
+        <p class="erreur">La description doit contenir au moins 20 caractères.</p>
+      }
+    </div>
+
+    <div>
+      <label>Catégorie :</label>
+      <select formControlName="categorie">
+        <option value="atelier">Atelier</option>
+        <option value="conference">Conférence</option>
+        <option value="competition">Compétition</option>
+        <option value="sortie">Sortie</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Club :</label>
+      <input type="text" formControlName="club">
+    </div>
+
+    <div>
+      <label>Lieu :</label>
+      <input type="text" formControlName="lieu">
+    </div>
+
+    <div>
+      <label>Date et heure :</label>
+      <input type="datetime-local" formControlName="date">
+
+      @if (form.controls.date.touched && form.controls.date.hasError('required')) {
+        <p class="erreur">La date est obligatoire.</p>
+      }
+
+      @if (form.controls.date.touched && form.controls.date.hasError('dateFuture')) {
+        <p class="erreur">La date doit être dans le futur.</p>
+      }
+    </div>
+
+    <div>
+      <label>Capacité :</label>
+      <input type="number" formControlName="capacite" min="5">
+
+      @if (form.controls.capacite.touched && form.controls.capacite.invalid) {
+        <p class="erreur">La capacité doit être un nombre entier supérieur ou égal à 5.</p>
+      }
+    </div>
+
+    <div class="gratuit">
+      <input type="checkbox" formControlName="gratuit">
+      <label>Événement gratuit</label>
+    </div>
+
+    @if (messageErreur) {
+      <p class="erreur">{{ messageErreur }}</p>
+    }
+
+    <button type="submit" [disabled]="form.invalid">
+      Publier l'événement
+    </button>
+
+  </form>
+
+</section>

@@ -1,0 +1,31 @@
+<article [class.termine]="estTermine()">
+
+  <h2>{{ evenement().titre }}</h2>
+
+  <p>{{ evenement().description }}</p>
+
+  <p>Catégorie : 
+    @switch (evenement().categorie) {
+      @case ('atelier') { Atelier }
+      @case ('conference') { Conférence }
+      @case ('competition') { Compétition }
+      @case ('sortie') { Sortie }
+    }
+  </p>
+
+  <p>Club : {{ evenement().club }}</p>
+
+  <p>Date : {{ evenement().date | date:'dd/MM/yyyy à HH:mm' }}</p>
+
+  <p>Lieu : {{ evenement().lieu }}</p>
+
+<p>État des places : {{ placesDisponibles() | etatPlaces }}</p>
+  @if (estTermine()) {
+    <strong>Terminé</strong>
+  } @else {
+    <button (click)="ajouterFavori()">Ajouter aux favoris</button>
+  }
+<a [routerLink]="['/evenements', evenement().id]">
+  Voir les détails
+</a>
+</article>

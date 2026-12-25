@@ -1,0 +1,49 @@
+<section>
+  <h1>Découvrez nos événements</h1>
+
+  <p>
+    Nombre d'événements :
+    {{ evenementsService.evenements().length }}
+  </p>
+
+  <p>Mes favoris : {{ favoris.length }}</p>
+
+  <div class="filtres">
+    <input
+      type="text"
+      placeholder="Rechercher un événement ou un club..."
+      [(ngModel)]="recherche"
+    />
+
+    <select [(ngModel)]="categorie">
+  <option value="">Toutes les catégories</option>
+  <option value="atelier">Atelier</option>
+  <option value="conference">Conférence</option>
+  <option value="competition">Compétition</option>
+  <option value="sortie">Sortie</option>
+</select>
+
+    <select [(ngModel)]="tri">
+      <option value="date">Trier par date</option>
+      <option value="places">Trier par places disponibles</option>
+    </select>
+  </div>
+
+  <div class="liste-evenements">
+    @for (
+  evenement of (evenementsService.evenements()
+    | filtreEvenements:recherche
+    | triEvenements:tri);
+  track evenement.id
+) {
+  @if (categorie === '' || evenement.categorie === categorie) {
+    <app-carte-evenement
+      [evenement]="evenement"
+      (favoriChange)="gererFavori($event)"
+    />
+  }
+} @empty {
+  <p>Aucun événement trouvé.</p>
+}
+  </div>
+</section>
